@@ -1,0 +1,6 @@
+[package]
+name = "zcUSD"
+type = "bin"
+authors = ["0xVato"]
+
+[dependencies]
