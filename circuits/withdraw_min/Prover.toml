@@ -1,0 +1,15 @@
+_recipient_pubkey = ""
+amount_public = ""
+asset_id = ""
+nullifier = ""
+root = ""
+scope = ""
+
+[input]
+commitment = ""
+index = ""
+owner_sk = ""
+path = ["", "", "", "", "", "", "", ""]
+salt = ""
+value = ""
+vk = ""

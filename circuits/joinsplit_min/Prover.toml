@@ -1,0 +1,36 @@
+asset_id = ""
+fee = ""
+nullifier_0 = ""
+nullifier_1 = ""
+out_commitment_0 = ""
+out_commitment_1 = ""
+root = ""
+scope = ""
+
+[in0]
+commitment = ""
+index = ""
+owner_sk = ""
+path = ["", "", "", "", "", "", "", ""]
+salt = ""
+value = ""
+vk = ""
+
+[in1]
+commitment = ""
+index = ""
+owner_sk = ""
+path = ["", "", "", "", "", "", "", ""]
+salt = ""
+value = ""
+vk = ""
+
+[out0]
+salt = ""
+value = ""
+vk = ""
+
+[out1]
+salt = ""
+value = ""
+vk = ""

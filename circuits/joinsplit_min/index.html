@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<head>
+  <style>
+    .outer {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+    .inner {
+        width: 45%;
+        border: 1px solid black;
+        padding: 10px;
+        word-wrap: break-word;
+    }
+    .input-area {
+        margin: 20px 0;
+    }
+    .input-group {
+        margin: 10px 0;
+    }
+    label {
+        display: inline-block;
+        width: 150px;
+    }
+    input {
+        width: 100px;
+        margin: 5px;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 10px 0;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+    <script type="module" src="/index_v2.js"></script>
+  <h1>zcUSD JoinSplit Circuit Tester</h1>
+  
+  <div class="input-area">
+    <h3>Input Parameters</h3>
+    <div class="input-group">
+      <label>Asset ID:</label>
+      <input id="asset_id" type="number" value="5" />
+    </div>
+    <div class="input-group">
+      <label>Scope:</label>
+      <input id="scope" type="number" value="9" />
+    </div>
+    <div class="input-group">
+      <label>Fee:</label>
+      <input id="fee" type="number" value="1" />
+    </div>
+    
+    <h4>Input Note 0</h4>
+    <div class="input-group">
+      <label>Value:</label>
+      <input id="in0_value" type="number" value="7" />
+      <label>VK:</label>
+      <input id="in0_vk" type="number" value="11" />
+      <label>Salt:</label>
+      <input id="in0_salt" type="number" value="3" />
+      <label>Owner SK:</label>
+      <input id="in0_sk" type="number" value="21" />
+    </div>
+    
+    <h4>Input Note 1</h4>
+    <div class="input-group">
+      <label>Value:</label>
+      <input id="in1_value" type="number" value="5" />
+      <label>VK:</label>
+      <input id="in1_vk" type="number" value="12" />
+      <label>Salt:</label>
+      <input id="in1_salt" type="number" value="4" />
+      <label>Owner SK:</label>
+      <input id="in1_sk" type="number" value="22" />
+    </div>
+    
+    <h4>Output Note 0</h4>
+    <div class="input-group">
+      <label>Value:</label>
+      <input id="out0_value" type="number" value="8" />
+      <label>VK:</label>
+      <input id="out0_vk" type="number" value="13" />
+      <label>Salt:</label>
+      <input id="out0_salt" type="number" value="8" />
+    </div>
+    
+    <h4>Output Note 1</h4>
+    <div class="input-group">
+      <label>Value:</label>
+      <input id="out1_value" type="number" value="3" />
+      <label>VK:</label>
+      <input id="out1_vk" type="number" value="14" />
+      <label>Salt:</label>
+      <input id="out1_salt" type="number" value="9" />
+    </div>
+    
+    <button id="submit">Generate Proof</button>
+  </div>
+  
+  <div class="outer">
+    <div id="logs" class="inner"><h2>Logs</h2></div>
+    <div id="results" class="inner"><h2>Proof & Values</h2></div>
+  </div>
+</body>
+</html>
