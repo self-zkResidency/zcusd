@@ -7,11 +7,11 @@ pub global MERKLE_DEPTH: comptime u32 = 8;
 
 // --- local helpers (mirror circuit) ---
 fn hash2(a: Field, b: Field) -> Field {
-    poseidon([1 as Field, a, b, 0], T)[0]
+    poseidon([a, b, 0, 0], T)[0]
 }
 
 fn hash4(a: Field, b: Field, c: Field, d: Field) -> Field {
-    poseidon([2 as Field, a, b, c], T)[0]
+    poseidon([a, b, c, d], T)[0]
 }
 
 fn commit_note(asset_id: Field, value: Field, vk: Field, salt: Field) -> Field {
@@ -20,6 +20,18 @@ fn commit_note(asset_id: Field, value: Field, vk: Field, salt: Field) -> Field {
 
 fn derive_nullifier(owner_sk: Field, salt: Field, scope: Field, asset_id: Field) -> Field {
     hash4(owner_sk, salt, scope, asset_id)
+}
+
+// Merkle recompute (binary) - same as in main circuit
+fn compute_root(mut leaf: Field, mut index: u32, path: [Field; MERKLE_DEPTH]) -> Field {
+    for i in 0..MERKLE_DEPTH {
+        let sib = path[i];
+        let left  = if (index & 1u32) == 0u32 { leaf } else { sib };
+        let right = if (index & 1u32) == 0u32 { sib } else { leaf };
+        leaf = hash2(left, right);
+        index = index >> 1u32;
+    }
+    leaf
 }
 
 #[test]
@@ -33,9 +45,10 @@ fn happy_withdraw_min() {
 
     // Build a single-leaf note and toy root
     let C = commit_note(asset, val as Field, vk, salt);
-    let root = hash2(C, 0); // sibling=0 for level-0
-
     let mut path: [Field; MERKLE_DEPTH] = [0; MERKLE_DEPTH];
+    
+    // Calculate root using compute_root
+    let root = compute_root(C, 0u32, path);
 
     // Owner secret and nullifier
     let sk = 99 as Field;
@@ -44,6 +57,15 @@ fn happy_withdraw_min() {
     // Public recipient tag + optional amount reveal
     let recip = 1234 as Field;
     let amount_public = val;
+    
+    std::println("=== VALORES DEL TEST WITHDRAW ===");
+    std::println("C (commitment):");
+    std::println(C);
+    std::println("nf (nullifier):");
+    std::println(nf);
+    std::println("root:");
+    std::println(root);
+    std::println("=== FIN VALORES ===");
 
     super::main(
         // publics
